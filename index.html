@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess The Number!</title>
+<style>
+body{background:#6a11cb;color:white;text-align:center;font-family:sans-serif;padding:30px}
+h1{font-size:32px}
+.box{background:white;color:black;padding:20px;border-radius:20px}
+input{font-size:22px;padding:10px;width:120px;text-align:center;border-radius:10px}
+button{font-size:20px;padding:10px 20px;background:#ff9800;border:none;border-radius:10px;margin-top:10px}
+#msg{font-size:22px;margin-top:15px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>🎯 Guess The Number!</h1>
+<p>1 inda 100 olage ondu number ide!</p>
+<div class="box">
+<p>Attempts: <b id="try">0</b></p>
+<input type="number" id="num" placeholder="??">
+<br>
+<button onclick="check()">GUESS!</button>
+<p id="msg">Ninna guess enu?</p>
+<button onclick="location.reload()">New Game 🔄</button>
+</div>
+<script>
+let secret = Math.floor(Math.random()*100)+1;
+let count = 0;
+function check(){
+let g = document.getElementById("num").value;
+if(!g){document.getElementById("msg").innerText="Dayavittu number haki!";return;}
+count++;
+document.getElementById("try").innerText=count;
+if(g == secret){document.getElementById("msg").innerText="🎉 CORRECT! "+count+" try alli gelidya!";}
+else if(g < secret){document.getElementById("msg").innerText="📈 Too LOW! Swalpa dodd number haki!";}
+else{document.getElementById("msg").innerText="📉 Too HIGH! Swalpa chikka number haki!";}
+document.getElementById("num").value="";
+}
+</script>
+</body>
+</html>
